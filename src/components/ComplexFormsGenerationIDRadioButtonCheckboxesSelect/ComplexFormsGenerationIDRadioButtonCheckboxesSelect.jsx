@@ -177,7 +177,7 @@ export class ComplexFormsGenerationIDRadioButtonCheckboxesSelect extends Compone
                     <input
                         type="checkbox"
                         name="licence"
-                        value={licence}
+                        // value={licence} //? потрібно лише для роботи з множинними чекбоксами.
                         checked={licence}
                         // onChange={this.handleChangeCheckbox}
                         onChange={this.handleChange} //? модернізація для Чекбокс
