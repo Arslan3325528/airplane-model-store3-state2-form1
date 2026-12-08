@@ -34,22 +34,31 @@ export class ComplexFormsGenerationIDRadioButtonCheckboxesSelect extends Compone
     };
 
     handleChange = event => {
-        // console.log("event.currentTarget:", event.currentTarget);
-        // console.log("event.currentTarget.name:", event.currentTarget.name);
-        // console.log("event.currentTarget.value:", event.currentTarget.value);
+        console.log("event.currentTarget:", event.currentTarget);
+        console.log("event.currentTarget.name:", event.currentTarget.name);
+        console.log("event.currentTarget.value:", event.currentTarget.value);
+        console.log("event.currentTarget.checked:", event.currentTarget.checked); //? модернізація для Чекбокс
 
         //! Деструктуризуємо:
-        const { name, value } = event.currentTarget;
+        const {
+            name,
+            value,
+            checked //? модернізація для Чекбокс
+        } = event.currentTarget;
+
+        const valueByCondition = (name === "licence") ? checked : value //? модернізація для Чекбокс
+
         //! Зберігаємо значення інпутів в state, використовуючи властивості об'єкта, що обчислюються
         this.setState({
-            [name]: value,
+            // [name]: value,
+            [name]: valueByCondition, //? модернізація для Чекбокс
         });
     };
 
     handleChangeCheckbox = event => {
         console.log("event.currentTarget.checked:", event.currentTarget.checked);
 
-        // //! Деструктуризуємо:
+        //! Деструктуризуємо:
         const { checked } = event.currentTarget;
 
         this.setState({ licence: checked });
@@ -168,8 +177,10 @@ export class ComplexFormsGenerationIDRadioButtonCheckboxesSelect extends Compone
                     <input
                         type="checkbox"
                         name="licence"
+                        value={licence}
                         checked={licence}
-                        onChange={this.handleChangeCheckbox}
+                        // onChange={this.handleChangeCheckbox}
+                        onChange={this.handleChange} //? модернізація для Чекбокс
                     />
                 </label>
 
