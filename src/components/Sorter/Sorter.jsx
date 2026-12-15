@@ -13,8 +13,7 @@ export function Sorter({
   onHandleChangeRadioButtonValue,
   radioButtonValue,  //! значення параметра для пошуку/фільтрації радіо-кнопки
   inputSearchPlaceholder, //! значення placeholder для inputSearch
-})
-{
+}) {
   // console.log("(!isCartButton):", !isCartOn);
   // console.log("(isCartButton):", isCartOn);
   // console.log("numberOfSelectedModels:", !!numberOfSelectedModels);
@@ -82,7 +81,7 @@ export function Sorter({
             // onChange={() => console.log("input")}
             // onChange={(event) => console.log(event.target.value)}
             onChange={onHandleChangeInputSearchValue}
-            // onChange={debounce(onHandleChangeInputSearchValue, 500)} //! ❌ Так не працює!!!
+          // onChange={debounce(onHandleChangeInputSearchValue, 500)} //! ❌ Так не працює!!!
           />
 
           {/* <button
