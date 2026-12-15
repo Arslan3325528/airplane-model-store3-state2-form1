@@ -1,4 +1,3 @@
-// import React, { Component } from "react";
 import debounce from "lodash.debounce";
 import css from "./Sorter.module.css";
 
@@ -13,8 +12,7 @@ export function Sorter({
   onHandleChangeRadioButtonValue,
   radioButtonValue,  //! значення параметра для пошуку/фільтрації радіо-кнопки
   inputSearchPlaceholder, //! значення placeholder для inputSearch
-})
-{
+}) {
   // console.log("(!isCartButton):", !isCartOn);
   // console.log("(isCartButton):", isCartOn);
   // console.log("numberOfSelectedModels:", !!numberOfSelectedModels);
@@ -75,10 +73,10 @@ export function Sorter({
           <input
             className={css.inputSearch}
             type="text"
-            // placeholder=" Введіть назву ЛА"
-            placeholder={inputSearchPlaceholder}
             // defaultValue={inputSearchValue} //! початкове значення inputSearch
             value={inputSearchValue} //! початкове значення inputSearch
+            // placeholder=" Введіть назву ЛА"
+            placeholder={inputSearchPlaceholder}
             // onChange={() => console.log("input")}
             // onChange={(event) => console.log(event.target.value)}
             onChange={onHandleChangeInputSearchValue}
